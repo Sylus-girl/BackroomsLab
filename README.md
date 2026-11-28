@@ -57,14 +57,6 @@ BackroomsLab
 
 灯四十盏左右，有稳的、闪的、坏的，最深处的死胡同里还有一盏应急红灯。每帧只把离相机最近的十六盏送进着色器，所以走廊深处会自然黑下去。雾用的是 exp 雾。
 
-## 踩过的坑
-
-Debug 和 Release 要链对应版本的 glfw3.lib（/MDd 和 /MD），混着用会报 LNK2038。
-
-源码存成 UTF-8，工程加了 /utf-8，控制台还要 SetConsoleOutputCP(65001)，不然中文输出是乱码。
-
-高 DPI 缩放下窗口尺寸和 glReadPixels 拿到的像素数对不上，截图以 glfwGetFramebufferSize 为准。
-
 ## 截图
 
 - [起始走廊](docs/screenshots/01_起始走廊.png)
