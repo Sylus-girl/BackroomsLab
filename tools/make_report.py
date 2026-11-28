@@ -378,6 +378,17 @@ bullet("高 DPI 缩放：窗口逻辑尺寸与 glReadPixels 的实际像素不�
 bullet("着色器路径：程序按 shaders/、../shaders/、exe 目录下的 shaders 等候选路径依次查找，"
        "无论从 VS 里启动还是直接双击 exe 都能读到 shader 文件。")
 
+h("2.4 依赖的两种来源（仓库自带，无需重复搭建）", 2)
+para("为了方便老师/同学直接编译，仓库的 third_party\\OpenGL 目录里附带了一份与本机完全相同的依赖："
+     "GLFW 3.5.1 头文件与 Debug/Release 两个 glfw3.lib、GLAD 3.3 core loader、GLM 0.9.8.5 头文件。"
+     "工程通过 OPENGL_ROOT 用户宏按下面的顺序查找依赖：")
+bullet("若设置了环境变量 OPENGL_ROOT，优先使用它；")
+bullet("若 D:\\OpenGL\\include\\glad\\glad.h 存在（也就是按《环境搭建》文档搭好的本机路径），使用 D:\\OpenGL；")
+bullet("否则使用工程目录下的 third_party\\OpenGL。")
+para("因此本机仍然走的是按文档搭建的 D:\\OpenGL（第二节的步骤全部真实执行过）；"
+     "而把仓库克隆到别的机器上时，不需要任何配置就能直接打开工程编译。"
+     "我已用“强制指向 third_party\\OpenGL”的方式重新构建了 Debug 与 Release 并跑通全部自检，验证这条回退路径可用。")
+
 page_break()
 
 # ================================================================== 三
@@ -735,6 +746,7 @@ table(
         ["项目说明文档", "docs/项目说明.docx", "本文件"],
         ["场景截图", "docs/screenshots/", "7 张场景图 + 1 张窗口标题栏图（共 8 张）"],
         ["运行说明", "README.md", "环境搭建、编译、操作、约束自查"],
+        ["第三方依赖", "third_party/OpenGL/", "GLFW 头文件 + glfw3.lib（Debug/Release）+ GLAD + GLM，克隆后免配置即可编译"],
         ["自检与截图工具", "src/main.cpp 中的 --selftest / --shots", "可复现的自检与巡场截图"],
     ],
     widths=[3.4, 6.4, 6.0],
@@ -753,12 +765,13 @@ table(
     widths=[3.0, 12.8],
     font_size=9,
 )
-para("注：仓库中不包含 D:\\OpenGL 下的第三方依赖编译产物（glfw3.lib 等），"
-     "克隆后按 README 第 1、5 节重新编译 GLFW 即可；若使用相同的 D:\\OpenGL 目录结构则可以直接打开工程。")
+para("注：仓库 third_party/OpenGL 中已附带 GLFW 头文件、Debug/Release 版 glfw3.lib、GLAD 与 GLM，"
+     "克隆后无需重新编译第三方库即可直接打开工程；若想按《环境搭建》文档自建 D:\\OpenGL，"
+     "设置环境变量 OPENGL_ROOT 指向新路径即可覆盖（详见 README 第 1 节与 third_party/OpenGL/README.md）。")
 
 h("10.3 复现步骤", 2)
 bullet("克隆仓库到本地（路径不要含空格与中文）；")
-bullet("按 README 第 5 节编译 GLFW、放置 GLAD/GLM，得到 D:\\OpenGL；")
+bullet("可选：按 README 第 5 节自己编译 GLFW、放置 GLAD/GLM 得到 D:\\OpenGL（仓库已自带 third_party\\OpenGL，可跳过这一步）；")
 bullet("用 VS2022 打开 BackroomsLab.sln，x64 + Debug，Ctrl+F5 运行；")
 bullet("可选：BackroomsLab.exe --selftest 复查自检；BackroomsLab.exe --shots 重新生成截图。")
 

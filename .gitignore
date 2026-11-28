@@ -1,4 +1,4 @@
-# ---- Visual Studio ----
+﻿# ---- Visual Studio ----
 .vs/
 bin/
 obj/
@@ -14,9 +14,12 @@ x64/
 # ---- 运行时输出（截图）----
 /screenshots/
 
-# ---- 依赖库编译产物（仓库不包含第三方依赖）----
+# ---- 依赖库编译产物 ----
+# 仓库 third_party/OpenGL 里专门附带了编译好的 glfw3.lib，方便克隆后直接编译；
+# 其它位置的 .lib/.dll 仍然忽略。
 *.lib
 *.dll
+!third_party/OpenGL/libs/**/*.lib
 
 # 但保留文档里的截图
 !docs/screenshots/*.png

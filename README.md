@@ -1,4 +1,4 @@
-# Backrooms Lab —— 第一人称低恐“后室”场景
+﻿# Backrooms Lab —— 第一人称低恐“后室”场景
 
 > 计算机图形图像处理上机作业 · C++ / OpenGL 3.3 Core / GLFW / GLAD / GLM
 >
@@ -16,7 +16,13 @@
 | 图形 API | OpenGL 3.3 Core（需显卡驱动支持 OpenGL 3.3 及以上） |
 | 依赖库 | GLFW 3.4+、GLAD（OpenGL 3.3 core loader）、GLM 0.9.8.5 |
 
-依赖库根目录默认为 `D:\OpenGL`，其中：
+依赖库有两种来源，工程按下面的顺序自动选择（见 `BackroomsLab.vcxproj` 的 `OPENGL_ROOT` 宏）：
+
+1. 环境变量 `OPENGL_ROOT`（若设置）；
+2. `D:\OpenGL`（按《环境搭建》文档搭好的本机路径，若存在）；
+3. 仓库自带的 `third_party\OpenGL`（克隆下来即可编译，无需任何配置）。
+
+`D:\OpenGL` / `third_party\OpenGL` 的结构相同：
 
 ```
 D:\OpenGL
@@ -80,6 +86,8 @@ BackroomsLab
 ├─ docs
 │  ├─ 项目说明.docx      设计说明文档
 │  └─ screenshots/       场景截图
+├─ third_party/OpenGL    自带的 GLFW 头文件 + glfw3.lib(Debug/Release) + GLAD + GLM
+├─ tools                 文档生成与截图辅助脚本
 └─ screenshots/          运行时截图输出目录
 ```
 
@@ -104,6 +112,9 @@ BackroomsLab
 12. 把 `glad.c` 加入“源文件”，新建 `main.cpp`，能显示一个黑窗口即环境可用；
 13. 解压 `glm-0.9.8.5.zip` 得到 `glm` 文件夹，把其父目录加入包含目录，验证输出 `2 1 0 1`；
 14. 项目 → 导出模板（可选）。
+
+> 说明：仓库已自带这些依赖（`third_party/OpenGL`），只需完成上面第 1~14 步来**验证**环境搭建，
+> 日常编译/交给老师复现时不必重复搭建。若要换成自己搭的路径，设置环境变量 `OPENGL_ROOT` 即可。
 
 > 常见坑：
 > - Debug 程序必须链接 Debug 版 `glfw3.lib`（/MDd），Release 必须链接 Release 版（/MD），否则会报
