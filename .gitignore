@@ -1,0 +1,22 @@
+# ---- Visual Studio ----
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+*.ilk
+*.pdb
+*.log
+x64/
+
+# ---- 运行时输出（截图）----
+/screenshots/
+
+# ---- 依赖库编译产物（仓库不包含第三方依赖）----
+*.lib
+*.dll
+
+# 但保留文档里的截图
+!docs/screenshots/*.png
