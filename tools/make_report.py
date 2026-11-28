@@ -746,8 +746,8 @@ para("源码与文档已整理为一个独立的 Git 仓库（含 README、.giti
 table(
     ["项目", "内容"],
     [
-        ["仓库平台", "GitHub / Gitee（公开仓库）"],
-        ["仓库地址", "https://github.com/<你的用户名>/BackroomsLab （提交前替换为实际地址）"],
+        ["仓库平台", "GitHub（公开仓库，账号 Sylus-girl）"],
+        ["仓库地址", "https://github.com/Sylus-girl/BackroomsLab"],
         ["仓库内容", "BackroomsLab.sln、src/、shaders/、docs/（含本文档与截图）、README.md"],
     ],
     widths=[3.0, 12.8],
