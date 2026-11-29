@@ -292,6 +292,8 @@ table(
     ],
     widths=[4.6, 11.2],
 )
+para("按键：WASD 移动、鼠标转视角、Shift 加速、Esc 退出；F12 截图、F 减弱灯光闪烁、"
+     "R 重新生成一层关卡、M 开关右上角小地图。")
 
 page_break()
 
