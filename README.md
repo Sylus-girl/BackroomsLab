@@ -26,6 +26,11 @@ VS2022 打开 `BackroomsLab.sln`，平台选 x64，配置 Debug 或 Release，Ct
 - `--shots` 自动跑七个机位截图，存到 `screenshots/`
 - `--selftest` 检查关卡连通性、沿路走一遍看碰撞，再测帧率
 
+## 操作
+
+WASD 移动，鼠标转视角，Shift 加速，Esc 退出。
+F12 截图，F 把闪烁的灯调稳，R 重新生成一层，M 开关小地图。
+
 ## 目录
 
 ```
