@@ -62,4 +62,4 @@ BackroomsLab
 - [湿脚印](docs/screenshots/06_湿脚印.png)
 - [长走廊](docs/screenshots/07_长走廊.png)
 
-说明文档、按键说明和截图都在 `docs/项目说明.docx`。
+按键说明、设计说明和完整截图在 `docs/项目说明.docx`。
